@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myth — 104</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="myth g" id="main"></main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/tone.js"></script>
+<script src="assets/js/radio.js"></script>
+<script src="assets/js/wave.js"></script>
+<script>
+/* 신화(우리): 104 = 디제이 · 가수 · 디자이너. 매듭의 세 아치가 곧 세 사람.
+   행전과 같은 자리: 머리 바로 아래 세 줄(번호 · 역할 · 세 문장), 그 아래 매듭.
+   가만히 두면 셋이 숨에 맞춰 조금씩 벌어졌다 모이고, 함께 전파를 낸다.
+   한 사람에게 손을 대면 그 아치가 제 방향으로 떨어져 나가 혼자 전파를 낸다 — 각자의 일. 손을 떼면 다시 매듭으로 */
+const SAY = {
+  en: ["104 is a DJ, a singer and a designer.", "Each has their own work. In 104, the three make together.", "We believe a human can become a god."],
+  ko: ["104는 디제이, 가수, 디자이너다.", "셋은 각자의 일이 있고, 104 안에 모여 함께 만든다.", "우리는 인간이 신이 될 수 있다고 믿는다."],
+};
+let focusArm = -1, held = -1, knot = null;
+const sep = [0, 0, 0], wt = [1, 1, 1];
+
+
+page(c => {
+  $("#main").innerHTML = `
+    <ol class="crew">${MEMBERS.map(m => {
+      const on = held === m.arm, inner = `<span class="n${on ? " on" : ""}">${ROMAN(m.n)}</span><span class="r">${esc(L(m, "role"))}</span>`;
+      return `<li>${m.link ? `<a class="mb" href="${esc(m.link)}" target="_blank" rel="noopener" data-arm="${m.arm}">${inner}</a>`
+                            : `<button type="button" class="mb" data-arm="${m.arm}" aria-pressed="${on}">${inner}</button>`}</li>`; }).join("")}</ol>
+    <div class="say">${SAY[LANG].map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    <figure class="knot" role="img" aria-label="104"><canvas id="sig"></canvas></figure>`;
+  knot = Wave.stage($("#sig"), {
+    knot: true, sep, arms: wt, speed: 230, bw: 46, idle: { P: 3, level: t => 0.4 + 0.6 * breath(t * 1000).v }, play: { P: 0.5 },
+    layout: (W, H) => { const s = H * 0.4 / 404.31; return { x: W / 2, y: H / 2 + 48.4 * s, s, reach: Math.hypot(W, H) / 2 / s }; },
+    screen: () => Wave.SCREEN[c.hr.seal] || "dot",
+    onFrame(t) {   // 떨어짐과 세기를 부드럽게
+      const b = REDUCED ? 0 : breath(t * 1000).v, f = held >= 0 ? held : focusArm;
+      for (let k = 0; k < 3; k++) {
+        const ts = f < 0 ? 9 * b : f === k ? 110 : 0, tw = f < 0 ? 1 : f === k ? 1 : 0.12;
+        sep[k] += (ts - sep[k]) * (REDUCED ? 1 : 0.08); wt[k] += (tw - wt[k]) * (REDUCED ? 1 : 0.08);
+      }
+    },
+  });
+});
+
+const arm = e => { const b = e.target.closest && e.target.closest(".mb"); return b ? +b.dataset.arm : -1; };
+document.addEventListener("pointerover", e => { focusArm = arm(e); });
+document.addEventListener("focusin", e => { focusArm = arm(e); });
+document.addEventListener("focusout", () => { focusArm = -1; });
+document.addEventListener("click", e => {
+  const b = e.target.closest("button.mb"); if (!b) return;
+  const a = +b.dataset.arm; held = held === a ? -1 : a;
+  for (const x of document.querySelectorAll("button.mb")) { const p = +x.dataset.arm === held; x.querySelector(".n").classList.toggle("on", p); x.setAttribute("aria-pressed", p); }
+});
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (knot) knot.relayout(); }, 150); });
+</script>
+</body>
+</html>

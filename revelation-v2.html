@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>104</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+/* =========================================================
+   104 — 좁은 문 v2 · 라디오
+   "좁은 문으로 들어가라" (마 7:13) · "두드리라 그리하면 열릴 것이요" (마 7:7)
+   · "나를 따라오라, 내가 너희로 사람을 낚는 어부가 되게 하리라" (마 4:19) · "온 천하에 다니며 복음을 전파하라" (막 16:15)
+
+   v2.2 (사용자: "라디오 픽토그램을 그대로 · 라이브는 빼고 · 어디를 가나 백그라운드 재생")
+   - 소리는 radio.js: 들어오면 첫 곡부터 흐르고(브라우저가 막으면 첫 손길에), 행전 · 신화로 가도, 돌아와도 이어진다. 멈추면 멈춘 채로 기억한다.
+   - 찬송 I · 지금 곡의 남은 시간. 곡 이름을 누르면 그 곡을 처음부터. (v2 · v2.1의 방송 · Live 는 뺐다)
+   - 조작은 전형적인 기호 셋이 문의 폭에 걸친다: |◀ 처음으로 (왼 문설주) · ▶/❚❚ (가운데) · ▶| 다음 곡 (오른 문설주)
+   - 문 안에는 세 가지만 있다. 찬송(지금 불리는 것) · 복음(곧 올 것) · 부르심(따르라 · 전하라).
+     줄마다 '말 | 장절'의 꼴: 찬송 I · 1:12(남은 시간) · KAIROPHANY 1:7 · 따르라 4:19 · 전하라 16:15
+   - 찬송은 송신탑의 안테나(매듭)와 같은 높이에 선다. 보내는 것과 불리는 것이 한 줄.
+   - 두드려 문이 열리면 세 폭이 된다: 왼 날개 행전 · 가운데 성가(찬송) · 오른 날개 신화. 메뉴가 곧 제단화.
+   - 신도를 모으는 두 몸짓: 따르라(채널을 따르게) · 전하라(이 문의 주소를 건넨다).
+   - 부르심은 쉬운 말로: Instagram 4:19 · 공유(Share) 16:15. 장절은 오른쪽에 그대로 남아 시(詩)의 층이 된다.
+   - 문 안의 글은 한 줄도 꺾이지 않는다(가장 좁은 문 165px 안에서).
+   - v1 에서 뺀 것: 연도(미세 문자 성호의 결로만 남는다) · 행전 여섯 · 메뉴 세로줄 · 꼬리의 채널 넷과 © · 조작 넷 · 펼치는 목록 · 흐림.
+   - 남긴 것: 두 탑 · 전파의 벽 · 두드림 · 노래를 듣는 문설주 · 잔칫날(셋리스트가 불리는 날엔 문이 열려 있다)
+   ========================================================= */
+body.v2 { overflow: hidden; --c0: 9; --c1: 11; --o0: 7; --o1: 13; }
+@media (max-width: 1499px) { body.v2 { --c0: 8; --c1: 12; --o0: 6; --o1: 14; } }
+@media (max-width: 1099px) { body.v2 { --c0: 7; --c1: 13; --o0: 4; --o1: 16; } }
+body.v2 .head, body.v2 main { position: relative; z-index: 2; }
+body.v2 .head { margin-bottom: var(--u); padding-top: calc(var(--u) * 3); }
+body.v2 .head .brand { grid-column: var(--c0) / 10; grid-row: 1; }
+body.v2 .head .lang { grid-column: 10 / var(--c1); grid-row: 1; justify-self: end; padding-right: 0; }
+body.v2 .head nav, body.v2 .foot { display: none; }
+
+.v2m > * { min-width: 0; padding-right: 0; }
+.v2m .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; white-space: nowrap; }
+.v2m .pair > * { min-width: 0; }
+.v2m .pair .r { grid-column: 2; justify-self: end; text-align: right; }
+.v2m .pair .w { grid-column: 1 / 3; }
+/* 찬송: 안테나의 높이 */
+.v2m .hb { grid-column: var(--c0) / var(--c1); grid-row: 1; margin-top: var(--hm, 45px); align-self: start; }
+.hb .w { transition: opacity .6s ease; }
+.hb .w:not(.cur) { opacity: .35; }
+.hb .w:hover, .hb .w:focus-visible { opacity: 1; }
+.hb .r { font-variant-numeric: tabular-nums; }
+/* 조작: 문의 폭에 셋 — 왼 문설주 · 가운데 · 오른 문설주 */
+.hb .tp { grid-column: 1 / 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--u); }
+.hb .tp .pp { justify-self: center; }
+.hb .tp .nx { justify-self: end; }
+.hb .tm { transition: opacity .6s ease; }
+.hb .tm.dim { opacity: .35; }
+/* 복음: 땅 위 두 줄에서 끝난다 */
+.v2m .gs { grid-column: var(--c0) / var(--c1); grid-row: 2; margin-top: var(--gm, 45px); }
+.gs .im { grid-column: 1 / 3; height: var(--gh, 0px); position: relative; margin-bottom: var(--u); }
+.gs .im:empty { display: none; }
+.gs .im img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* 부르심: 땅 아래, 사람들 사이 */
+.v2m .calls { grid-column: var(--c0) / var(--c1); grid-row: 3; margin-top: var(--cm, 45px); }
+/* 날개: 열릴 때만. 왼 날개는 왼 문설주에서 시작하고 오른 날개는 오른 문설주에서 끝난다 */
+.v2m .wl, .v2m .wr { grid-row: 1; margin-top: var(--hm, 45px); align-self: start; opacity: 0; visibility: hidden; transition: opacity .5s ease .1s, visibility 0s linear .6s; }
+.v2m .wl { grid-column: var(--o0) / var(--c0); justify-self: start; }
+.v2m .wr { grid-column: var(--c1) / var(--o1); justify-self: end; }
+body.open .v2m .wl, body.open .v2m .wr { opacity: 1; visibility: visible; transition: opacity .7s ease .25s, visibility 0s; }
+/* 세상: 두 탑 */
+.v2m .seal { grid-row: 1; position: absolute; top: 0; left: 0; width: 100%; container-type: inline-size; align-self: start; transition: opacity .9s cubic-bezier(.2, .7, .2, 1); }
+.v2m .sl { grid-column: 2 / 6; }
+.v2m .sr { grid-column: 14 / 18; }
+.v2m .seal canvas { display: block; width: 100%; height: min(round(calc(100cqw * 2188 / 1756), 15px), max(90px, round(down, calc((100svh - 270px) * 0.36), 15px))); }
+.v2m .stage { position: relative; transform: scale(calc(1 + var(--breath) * 0.012)); transform-origin: 50% 40%; }
+.gair { position: fixed; left: 0; top: 0; width: 100vw; height: round(down, 100vh, 15px); z-index: 0; pointer-events: none; display: block; transition: opacity .9s cubic-bezier(.2, .7, .2, 1); }
+body.open .v2m .seal, body.open .gair { opacity: .22; }
+/* 문: 도련선 네 귀퉁이. 노래하는 동안 소리의 크기만큼(--sp) 벌어진다 */
+.gatebox { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; pointer-events: none; color: var(--fg);
+  transition: left .7s cubic-bezier(.2, .7, .2, 1), width .7s cubic-bezier(.2, .7, .2, 1); }
+.gatebox .cm { position: absolute; width: calc(var(--u) * 2); height: calc(var(--u) * 2); border: 0 solid currentColor; }
+.gatebox .tl { left: calc(var(--u) * -2); top: calc(var(--u) * -2); border-right-width: 1px; border-bottom-width: 1px; transform: translate(calc(var(--sp, 0px) * -1), calc(var(--sp, 0px) * -1)); }
+.gatebox .tr { right: calc(var(--u) * -2); top: calc(var(--u) * -2); border-left-width: 1px; border-bottom-width: 1px; transform: translate(var(--sp, 0px), calc(var(--sp, 0px) * -1)); }
+.gatebox .bl { left: calc(var(--u) * -2); bottom: calc(var(--u) * -2); border-right-width: 1px; border-top-width: 1px; transform: translate(calc(var(--sp, 0px) * -1), var(--sp, 0px)); }
+.gatebox .br { right: calc(var(--u) * -2); bottom: calc(var(--u) * -2); border-left-width: 1px; border-top-width: 1px; transform: translate(var(--sp, 0px), var(--sp, 0px)); }
+@media (prefers-reduced-motion: reduce) { .gatebox, .v2m .seal, .gair, .v2m .wl, .v2m .wr, .hb .w { transition: none !important; } .v2m .stage { transform: none; } }
+/* 좁은 화면: 문은 4–15칸으로 늘 열려 있고 세상은 쉰다. 날개는 찬송 아래 한 줄로 */
+@media (max-width: 780px) {
+  body.v2 { overflow: auto; --c0: 4; --c1: 16; --o0: 4; --o1: 16; }
+  .v2m .hb { --hm: 45px; }
+  .v2m .wl, .v2m .wr { grid-row: 2; margin-top: calc(var(--u) * 2); opacity: 1; visibility: visible; }
+  .v2m .wl { grid-column: 4 / 10; } .v2m .wr { grid-column: 10 / 16; }
+  .v2m .gs { grid-row: 3; } .v2m .calls { grid-row: 4; margin-bottom: var(--u); }
+  .v2m .seal, .gair { display: none; }
+}
+</style>
+</head>
+<body class="v2">
+<main class="v2m g" id="main"></main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/seal-data.js"></script>
+<script src="assets/js/seal.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/tone.js"></script>
+<script src="assets/js/radio.js"></script>
+<script src="assets/js/wave.js"></script>
+<script src="assets/js/tower.js"></script>
+<script>
+let kindNow = null, air = null, grainAt = 0, grainSeed = 1, FEAST = false, OPEN = false, GROUND = 0;
+const MOBILE = () => matchMedia("(max-width: 780px)").matches;
+const W = { hymnal: ["Hymnal", "찬송"], ctl: ["Player", "재생 조작"],
+  insta: ["Instagram", "Instagram"], tell: ["Share", "공유"], told: ["Copied", "복사됨"] };
+const w = k => W[k][KO() ? 1 : 0];
+const colX = k => { const pad = parseFloat(getComputedStyle(document.body).paddingLeft), Wd = document.documentElement.clientWidth - 2 * pad; return pad + (k - 1) * Wd / 18; };
+const drawSeal = () => { for (const b of document.querySelectorAll(".v2m canvas.base")) Seal.render(b, kindNow, { text: litany(), seed: grainSeed }); };
+
+/* ---------- 찬송: 소리는 radio.js (페이지를 옮겨도 이어진다). 여기서는 지금 셋리스트 · 지금 곡 · 남은 시간만 그린다 ---------- */
+Radio.own = true;
+const clock = v => { const n = Math.max(0, Math.ceil(v)); return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); };
+const nowSet = () => Radio.sets()[0] || null;
+let lastPaint = "";
+function paint(force) {
+  const s = nowSet(), hb = $(".hb"), p = Radio.current(); if (!s || !hb || !p) return;
+  const on = Radio.playing, left = clock(Radio.length(p) - Radio.elapsed());
+  const key = [p.k, p.i, left, on, Radio.waiting].join(":");
+  if (!force && key === lastPaint) return; lastPaint = key;
+  const tm = hb.querySelector(".tm"); tm.textContent = left; tm.classList.toggle("dim", !on);
+  hb.querySelectorAll(".w").forEach(el => { const me = p.k === s.k && +el.dataset.i === p.i; el.classList.toggle("cur", me); el.classList.toggle("on", on && me); el.setAttribute("aria-pressed", on && me); });
+  const pp = hb.querySelector(".pp"), k = on ? "pause" : "play";
+  if (pp.dataset.k !== k) { pp.dataset.k = k; pp.innerHTML = ICON(k); pp.setAttribute("aria-label", iconSay(k)); }
+}
+document.addEventListener("radio", () => paint(true));
+
+/* ---------- 문 안 ---------- */
+const dday = g => {
+  if (!g.at) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(g.at); if (!m) return "";
+  const day = t => Math.floor((t + SEOUL) / DAY), at = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) - SEOUL, n = now();
+  const k = day(at) - day(n);
+  return k > 0 ? "D−" + k : k === 0 && n < at + DAY ? "D-DAY" : KO() ? "발매" : "Out now";
+};
+function body(c) {
+  const s = nowSet();
+  const hb = s ? `<div class="hb pair" role="group" aria-label="${w("hymnal")}"><span>${w("hymnal")} ${ROMAN(s.k)}</span><span class="r tm"></span>`
+    + s.data.tracks.map((t, j) => `<button type="button" class="w" data-i="${j}" aria-pressed="false">${esc(L(t, "title"))}</button>`).join("")
+    + `<span class="tp" role="group" aria-label="${w("ctl")}"><button type="button" class="ib rs" aria-label="${iconSay("prev")}">${ICON("prev")}</button><button type="button" class="ib pp">${ICON("play")}</button><button type="button" class="ib nx" aria-label="${iconSay("next")}">${ICON("next")}</button></span></div>` : "";
+  const g = typeof GOSPEL !== "undefined" && GOSPEL, t = k => esc(L(g, k) || "");
+  const tag = g && g.href ? "a" : "div";
+  const gs = g ? `<${tag} class="gs pair"${g.href ? ` href="${esc(g.href)}"` : ""}>
+      <span class="im w">${g.img ? `<img src="${esc(g.img)}" alt="">` : ""}</span>
+      <span>${t("title")}</span><span class="r">${t("ref")}</span>
+      ${g.by ? `<span class="w">${t("by")}</span>` : ""}${g.work ? `<span class="w">${t("work")}</span>` : ""}
+      <span class="r">${dday(g)}</span>
+    </${tag}>` : "";
+  const calls = `<div class="calls">
+      <a class="pair" href="${esc(GROUP.instagram)}" target="_blank" rel="noopener"><span>${w("insta")}</span><span class="r">4:19</span></a>
+      <button type="button" class="pair tell"><span class="tl">${w("tell")}</span><span class="r">16:15</span></button>
+    </div>`;
+  return `${hb}
+    <a class="wl" href="acts.html">${T("acts")}</a><a class="wr" href="myth.html">${T("myth")}</a>
+    ${gs}${calls}
+    <figure class="seal sl" role="img" aria-label="104"><div class="stage"><canvas class="base"></canvas></div></figure>
+    <figure class="seal sr" aria-hidden="true"><div class="stage"><canvas class="base"></canvas></div></figure>`;
+}
+
+/* ---------- 자리: 부르심은 화면 아래 끝, 땅은 그 위 두 줄, 복음은 땅 위 두 줄, 탑은 땅까지, 찬송은 안테나(매듭)의 높이 ---------- */
+function place() {
+  const m = $("#main"), hb = $(".hb"), gs = $(".gs"), cl = $(".calls"), figs = [...document.querySelectorAll(".v2m .seal")];
+  if (!m || !cl) return;
+  for (const k of ["--hm", "--gm", "--cm"]) m.style.removeProperty(k);
+  if (gs) gs.style.setProperty("--gh", "0px");
+  if (MOBILE()) {   /* 좁은 화면: 부르심이 화면 아래 끝에 오도록(내용이 짧을 때) */
+    if (gs && GOSPEL && GOSPEL.img) gs.style.setProperty("--gh", "270px");
+    m.style.setProperty("--cm", "45px");
+    const H = Math.floor(innerHeight / 15) * 15, top0 = cl.getBoundingClientRect().top + scrollY - 45;
+    m.style.setProperty("--cm", Math.max(45, Math.floor((H - 45 - cl.offsetHeight - top0) / 15) * 15) + "px");
+    gate(); return;
+  }
+  m.style.setProperty("--hm", "0px"); m.style.setProperty("--gm", "0px"); m.style.setProperty("--cm", "0px");
+  for (const f of figs) f.style.marginTop = "0px";
+  const H = Math.floor(innerHeight / 15) * 15, mt = m.getBoundingClientRect().top;
+  const hH = hb ? hb.offsetHeight : 0, cH = cl.offsetHeight;
+  let gH = gs ? gs.offsetHeight : 0;
+  const callsTop = H - 45 - cH; GROUND = callsTop - 30;
+  /* 탑: 키는 인장의 2.2배까지, 땅에 선다 */
+  const b = figs[0] && figs[0].querySelector("canvas.base");
+  let knot = mt + 90;
+  if (b) {
+    const h = b.offsetHeight, room = GROUND + 30 - mt - h;
+    const tall = Math.min(room - 30, Math.round(h * 2.2 / 15) * 15), top = Math.max(30, Math.floor((room - tall) / 15) * 15);
+    for (const f of figs) f.style.marginTop = top + "px";
+    knot = mt + top + Seal.geo(b.clientWidth, h, 1).oy;
+  }
+  /* 복음의 그림(있으면): 폭에 비례, 남은 자리 안에서 */
+  if (gs && GOSPEL && GOSPEL.img) {
+    const room = GROUND - 30 - gH - (mt + hH + 90);
+    const gh = Math.max(0, Math.min(Math.round(gs.clientWidth * 135 / 165 / 15) * 15, Math.floor(room / 15) * 15));
+    gs.style.setProperty("--gh", gh + "px"); gH = gs.offsetHeight;
+  }
+  const gTop = GROUND - 30 - gH;
+  /* 찬송의 첫 줄 = 안테나의 높이 (복음과는 세 줄 이상 떨어지게) */
+  const hTop = Math.max(mt + 30, Math.min(Math.round((knot - 7.5) / 15) * 15, gTop - 45 - hH));
+  m.style.setProperty("--hm", hTop - mt + "px");
+  m.style.setProperty("--gm", Math.max(30, gTop - hTop - hH) + "px");
+  m.style.setProperty("--cm", Math.max(30, callsTop - (gs ? gTop + gH : hTop + hH)) + "px");
+  gate();
+}
+
+/* ---------- 문 ---------- */
+function gateRect(open) {
+  const head = $("#head"), cl = $(".calls"); if (!head || !cl) return null;
+  const v = k => parseInt(getComputedStyle(document.body).getPropertyValue(k)), [a, z] = open && !MOBILE() ? [v("--o0"), v("--o1")] : [v("--c0"), v("--c1")];
+  return { x0: colX(a), x1: colX(z), y0: head.getBoundingClientRect().top + parseFloat(getComputedStyle(head).paddingTop), y1: cl.getBoundingClientRect().bottom };
+}
+let followUntil = 0;
+function gate() {
+  let gb = $("#gatebox");
+  if (!gb) { document.body.insertAdjacentHTML("beforeend", `<div class="gatebox" id="gatebox" aria-hidden="true"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i></div>`); gb = $("#gatebox"); }
+  const r = gateRect(OPEN); if (!r) return;
+  Object.assign(gb.style, { left: r.x0 + scrollX + "px", top: r.y0 + scrollY + "px", width: r.x1 - r.x0 + "px", height: r.y1 - r.y0 + "px" });
+  followUntil = performance.now() + (REDUCED ? 0 : 800);   // 문이 움직이는 동안 전파의 벽도 따라간다
+  const step = () => { if (air) air.relayout(); if (performance.now() < followUntil) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function setOpen(v) {
+  if (MOBILE() || v === OPEN) return;
+  if (!v && FEAST) return;                                       // 잔칫날에는 닫히지 않는다
+  OPEN = v; document.body.classList.toggle("open", v); gate();
+}
+/* 두드리라: 문 가까이 오면 열리고 멀어지면 닫힌다. 터치는 문을 누르면 */
+addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  const r = gateRect(OPEN); if (!r) return;
+  const m = OPEN ? 30 : 0;
+  setOpen(e.clientX >= r.x0 - m && e.clientX <= r.x1 + m && e.clientY >= r.y0 - 30 && e.clientY <= r.y1 + 30);
+});
+document.addEventListener("pointerleave", () => setOpen(false));
+addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse") return;
+  const r = gateRect(OPEN); if (!r) return;
+  const inside = e.clientX >= r.x0 && e.clientX <= r.x1 && e.clientY >= r.y0 && e.clientY <= r.y1;
+  if (!inside && OPEN) setOpen(false); else if (inside && !OPEN && !e.target.closest("a, button")) setOpen(true);
+});
+document.addEventListener("focusin", e => { if (e.target.closest(".v2m")) setOpen(true); });
+
+/* ---------- 누름 ---------- */
+document.addEventListener("click", async e => {
+  const hbtn = e.target.closest(".hb button");
+  if (hbtn) {
+    const s = nowSet();
+    if (hbtn.matches(".w") && s) { Radio.pick(s.k, +hbtn.dataset.i); return; }
+    if (hbtn.matches(".pp")) { Radio.toggle(); return; }
+    if (hbtn.matches(".nx")) { Radio.next(); return; }
+    if (hbtn.matches(".rs")) { Radio.again(); return; }
+  }
+  const tb = e.target.closest(".tell"); if (!tb) return;
+  /* 전하라: 이 문의 주소를 건넨다 */
+  const url = location.href.split(/[?#]/)[0], p = Radio.current();
+  const text = p ? `104 — ${L(Radio.track(p), "title")}` : "104";
+  try { if (navigator.share) { await navigator.share({ title: "104", text, url }); return; } }   // 공유 창이 열렸으면 그걸로 충분하다
+  catch (err) { if (err && err.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); }
+  catch (err) { const ta = document.createElement("textarea"); ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  told(tb);
+});
+function told(tb) { const s = tb.querySelector(".tl"); s.textContent = w("told"); clearTimeout(told.t); told.t = setTimeout(() => { s.textContent = w("tell"); }, 2400); }
+
+/* 매 장: 남은 시간을 고치고, 문설주가 소리를 듣는다 */
+let spNow = 0;
+VIEW.onTick = () => {
+  paint();
+  const gb = $("#gatebox"); if (!gb || REDUCED) return;
+  spNow += ((Tone.playing ? Tone.level() * 9 : 0) - spNow) * 0.2;
+  gb.style.setProperty("--sp", (spNow < 0.05 ? 0 : spNow).toFixed(2) + "px");
+
+};
+
+/* ---------- 세상: 두 인장의 매듭 = 두 원천. 문은 벽 ---------- */
+const M = Seal.MAND;
+const inMandorla = (ux, uy) => { const vy = uy - M.MCY; return Math.max(Math.hypot(ux + M.MD / 2, vy), Math.hypot(ux - M.MD / 2, vy)) < M.MR; };
+function mountAir() {
+  let a = $("#gair");
+  if (!a) { document.body.insertAdjacentHTML("afterbegin", `<canvas class="gair air" id="gair" aria-hidden="true"></canvas>`); a = $("#gair"); }
+  if (air) return;
+  air = Wave.stage(a, {
+    layout(Wd, Hd) {
+      const bs = [...document.querySelectorAll(".v2m canvas.base")]; if (!bs.length || !bs[0].offsetHeight) return null;
+      const g = Seal.geo(bs[0].clientWidth, bs[0].clientHeight, 1), s = g.k;
+      const src = bs.map(b => { const f = b.closest(".seal").getBoundingClientRect(); return { x: f.left + g.ox, y: f.top + g.oy }; });
+      const box = $("#gatebox"), r = box && box.getBoundingClientRect();
+      const wall = r && r.width ? { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, reach: 120 } : null;
+      return { x: src[0].x, y: src[0].y, s, src, wall, ground: GROUND, horizon: true, reach: Math.hypot(Wd, Hd) * 0.9 / s, speed: 64 / s, bw: 20 / s };
+    },
+    paint: Tower.paint, tear: true, lens: Seal.MAND, edge: 30,
+    reach: 1800, speed: 300, bw: 62, idle: { P: 3 }, play: { P: 0.6 }, mask: inMandorla, fps: 30,
+    screen: () => Wave.SCREEN[kindNow] || "dot",
+  });
+}
+
+page(c => {
+  kindNow = c.hr.seal;
+  const br = $("#head .brand"); if (br) br.href = "revelation-v2.html";
+  $("#main").innerHTML = body(c);
+  lastPaint = ""; paint(true);
+  FEAST = c.n >= CYC && c.n % CYC === 0;   // 잔칫날: 셋리스트가 불리는 날
+  place();
+  if (FEAST) setOpen(true);
+  if (!MOBILE()) { mountAir(); air && air.relayout(); }
+  requestAnimationFrame(drawSeal);
+});
+const animate = () => {
+  if (kindNow === "grain" && !REDUCED && performance.now() - grainAt > 83) {
+    grainAt = performance.now(); grainSeed = (grainSeed * 1103515245 + 12345) >>> 0;
+    for (const b of document.querySelectorAll(".v2m canvas.base")) Seal.render(b, "grain", { seed: grainSeed || 1 });
+  }
+  requestAnimationFrame(animate);
+};
+requestAnimationFrame(animate);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place());
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { place(); drawSeal(); if (air) air.relayout(); }, 150); });
+</script>
+</body>
+</html>

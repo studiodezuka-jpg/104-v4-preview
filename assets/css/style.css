@@ -1,0 +1,295 @@
+/* =========================================================
+   104 — v4: 미니멀 7 · 필요정보 3, 세 갈래 (성가 = 크리에이티브 · 행전 = 외주 · 신화 = 우리)
+   쓰는 글은 필요한 정보뿐: 이름 · 메뉴 · 언어 / 성가의 번호 · 제목 · 날짜 · 트랙 / 행전 / 세 사람 / 채널 · 메일
+   열린 판은 어디서나 같은 꼴: 1–3 작업들 · 4–15 무대(매듭의 전파 · 영상 · 이미지) · 16–18 트랙 또는 글
+   그리드는 1-0-4 그대로: 18칼럼(= 3 × 6) · 간격 0 · 여백 15 · 글자 12/15 하나 · 15px 줄 · 선 없음
+   정보의 왼쪽 끝은 1 · 4 · 10 · 16칸 선(기둥의 반 칸). 단 하나의 예외(킥) = 성가 첫 화면의 지평선: 선이고, 여백을 넘어 화면 끝에서 끝까지 간다
+   18칼럼 = 생명의 나무의 세 기둥. 인장과 제목은 가운데 기둥(7–12)에만 선다
+   낮(06–21시, 서울)은 흰 바탕 · 밤(21–06시)은 검은 바탕
+   ========================================================= */
+
+/* 영문: Acumin Pro Regular (이 PC에는 Regular·Bold만 설치됨). 없으면 Helvetica Light → Helvetica → Arial */
+@font-face { font-family: "104 Sans"; font-weight: 300; src: local("Acumin Pro"), local("Acumin-RPro"), local("Helvetica Light"), local("Helvetica-Light"), local("Helvetica"), local("Arial"); }
+
+:root { --u: 15px; --pad: 15px; --bg: #ffffff; --fg: #000000; --breath: 0; }
+html.night { --bg: #000000; --fg: #ffffff; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: "104 Sans", "Noto Sans KR", sans-serif;
+  font-size: 12px; line-height: 15px; font-weight: 300; letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums; word-break: keep-all; -webkit-font-smoothing: antialiased;
+  padding: 0 var(--pad) var(--pad);
+  min-height: 100vh; min-height: round(down, 100vh, 15px);
+  display: flex; flex-direction: column;
+}
+main { flex: 1; position: relative; }
+main.g { align-content: start; }
+figure { font: inherit; }
+html:lang(ko) body { font-weight: 400; letter-spacing: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; letter-spacing: inherit; }
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+::selection { background: var(--fg); color: var(--bg); }
+ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+/* 소리가 나는 동안: 세 우로보로스(Figma 104:1757)를 시계 방향 90°. 글자색을 따른다 */
+.on::before {
+  content: ""; display: inline-block; width: 12px; height: 12.88px;
+  margin: -12.88px 3px 0 -15px; vertical-align: -2.24px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-153.74 -217 404.31 434'%3E%3Cpath d='M250.57 0A217 217 0 0 1 -125.28 -217A217 217 0 0 1 -87.36 -213.47A183 183 0 1 0 228.55 -31.08A217 217 0 0 1 250.57 0ZM-80.84 63.81A44 44 0 1 1 7.16 63.81A44 44 0 1 1 -80.84 63.81Z'/%3E%3Cpath d='M-125.28 217A217 217 0 0 1 250.57 0A217 217 0 0 1 228.55 31.08A183 183 0 1 0 -87.36 213.47A217 217 0 0 1 -125.28 217ZM-80.84 -63.81A44 44 0 1 1 7.16 -63.81A44 44 0 1 1 -80.84 -63.81Z'/%3E%3Cpath d='M-125.28 -217A217 217 0 0 1 -125.28 217A217 217 0 0 1 -141.19 182.4A183 183 0 1 0 -141.19 -182.4A217 217 0 0 1 -125.28 -217ZM29.68 0A44 44 0 1 1 117.68 0A44 44 0 1 1 29.68 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-153.74 -217 404.31 434'%3E%3Cpath d='M250.57 0A217 217 0 0 1 -125.28 -217A217 217 0 0 1 -87.36 -213.47A183 183 0 1 0 228.55 -31.08A217 217 0 0 1 250.57 0ZM-80.84 63.81A44 44 0 1 1 7.16 63.81A44 44 0 1 1 -80.84 63.81Z'/%3E%3Cpath d='M-125.28 217A217 217 0 0 1 250.57 0A217 217 0 0 1 228.55 31.08A183 183 0 1 0 -87.36 213.47A217 217 0 0 1 -125.28 217ZM-80.84 -63.81A44 44 0 1 1 7.16 -63.81A44 44 0 1 1 -80.84 -63.81Z'/%3E%3Cpath d='M-125.28 -217A217 217 0 0 1 -125.28 217A217 217 0 0 1 -141.19 182.4A183 183 0 1 0 -141.19 -182.4A217 217 0 0 1 -125.28 -217ZM29.68 0A44 44 0 1 1 117.68 0A44 44 0 1 1 29.68 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* 그리드 */
+.g { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); }
+.g > * { padding-right: var(--u); min-width: 0; }
+
+.in6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-right: 0 !important; }
+.in6 > * { padding-right: var(--u); min-width: 0; }
+
+/* 머리: 이름 · 성가 · 행전 · 언어 */
+.head { padding: var(--u) 0 0; margin-bottom: var(--u); align-items: baseline; position: relative; z-index: 1; }
+.head .brand { grid-column: 1 / 7; }
+.head nav { grid-column: 7 / 10; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-right: 0; }
+.head .nv { white-space: nowrap; padding-right: var(--u); }
+.head .lang { grid-column: 15 / 19; justify-self: end; padding-right: 0; }
+
+/* 꼬리: © · 채널 · 메일 */
+.foot { margin-top: calc(var(--u) * 3); padding: var(--u) 0; align-items: baseline; }
+.foot .f1 { grid-column: 1 / 7; }
+.foot .f3 { grid-column: 13 / 19; justify-self: end; padding-right: 0; }
+
+/* 인장: 가운데 기둥(7–12). 높이는 15의 배수, 화면 안에 들어오게 */
+.altar { position: relative; }
+/* 두 탑: 인장의 가운데가 양 끝에서 세 칸 안(왼쪽 2–5 · 오른쪽 14–17), 그 사이 7–12는 새로 나온 것 */
+.altar .seal { grid-row: 2; padding-right: 0; position: relative; z-index: 6; container-type: inline-size; margin-top: calc(var(--u) * 6); }   /* 성가 줄에서 여섯 줄 아래 (v4.9 세 줄 · v5.0 한 줄 더 내림 — 무게를 아래로) */
+.altar .sl { grid-column: 2 / 6; }
+.altar .sr { grid-column: 14 / 18; }
+/* 복음: 두 탑 사이 가운데. 인쇄의 도련선(재단선) 네 귀퉁이로 영역을 표시한다 — 이 상자가 곧 도련선 안쪽이고, 전파는 여기 부딪혀 되돌아가다 흩어진다(wave.js 의 wall).
+   칸 9–10 · 안은 두 반: 왼쪽 반 9칸 선 / 오른쪽 반 10칸 선(가운데 축). 줄: 제목 · 장절(→11칸 선) / 그림(--gh) / 발매·때 · 이름·작품 / 남은 날(→11칸 선)
+   — 위 왼쪽에서 아래 오른쪽으로 대각선이 긴장을 만든다. 모두 15px 줄 위. 위치는 JS(placeGospel) */
+.altar .gospel { grid-row: 2; grid-column: 9 / 11; align-self: start; position: relative; z-index: 6; padding-right: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; color: inherit; }
+.gospel > * { min-width: 0; padding-right: 0; }
+.gospel .gt { grid-column: 1; grid-row: 1; white-space: nowrap; }
+.gospel .gr { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; }          /* 장절은 도련선 오른쪽 선(11칸)에 붙는다 — 책의 머리처럼 */
+.gospel .gf { grid-column: 1 / 3; grid-row: 2; height: var(--gh, 135px); position: relative; overflow: hidden; }
+.gospel .gf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; cursor: zoom-in; }
+.gospel .gl { grid-column: 1; grid-row: 3; }                                                   /* 발매 · 때: 9칸 선 */
+.gospel .gb { grid-column: 2; grid-row: 3; }                                                   /* 이름 · 작품: 10칸 선 */
+.gospel .gc { grid-column: 1 / 3; grid-row: 4; justify-self: end; text-align: right; margin-top: var(--u); font-variant-numeric: tabular-nums; }   /* 남은 날: 오른쪽 아래 귀퉁이 */
+.gospel .gc:empty { display: none; }
+/* 계시: 손을 올리면 세상이 물러난다 */
+.altar .seal, .altar .air, .altar .gospel, .hymns, .head, .foot { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), filter .9s cubic-bezier(.2, .7, .2, 1); }
+.hush .altar .seal, .hush .altar .air, .hush .hymns, .hush .head, .hush .foot { opacity: 0.1; }
+/* 확대경: 도련선을 두른 작은 대지(14줄 × 14줄)가 커서를 따른다 */
+.loupe { position: fixed; left: 0; top: 0; width: 210px; height: 240px; z-index: 90; pointer-events: none; color: var(--fg); display: none; }
+.loupe.on { display: block; animation: lp-in .3s ease-out; }
+@keyframes lp-in { from { opacity: 0; } }
+.loupe .lz { width: 210px; height: 210px; background: var(--bg) no-repeat; }
+.loupe .lc { display: block; height: 30px; padding-top: var(--u); background: transparent; white-space: nowrap; }
+.loupe .cm { position: absolute; width: var(--u); height: var(--u); border: 0 solid currentColor; }
+.loupe .tl { left: calc(var(--u) * -1); top: calc(var(--u) * -1); border-right-width: 1px; border-bottom-width: 1px; }
+.loupe .tr { right: calc(var(--u) * -1); top: calc(var(--u) * -1); border-left-width: 1px; border-bottom-width: 1px; }
+.loupe .bl { left: calc(var(--u) * -1); top: 210px; border-right-width: 1px; border-top-width: 1px; }
+.loupe .br { right: calc(var(--u) * -1); top: 210px; border-left-width: 1px; border-top-width: 1px; }
+@media (prefers-reduced-motion: reduce) { .loupe.on { animation: none; } .altar .seal, .altar .air, .altar .gospel, .hymns, .head, .foot { transition: none; } body.choir :is(.hm-tr, .hm-st) { animation: none; } }
+/* 도련선: 귀퉁이에서 바깥으로 30px씩 두 가닥 (가로 · 세로) */
+.gospel .cm { position: absolute; width: calc(var(--u) * 2); height: calc(var(--u) * 2); padding: 0; border: 0 solid currentColor; pointer-events: none; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.gospel .tl { left: calc(var(--u) * -2); top: calc(var(--u) * -2); border-right-width: 1px; border-bottom-width: 1px; }
+.gospel .tr { right: calc(var(--u) * -2); top: calc(var(--u) * -2); border-left-width: 1px; border-bottom-width: 1px; }
+.gospel .bl { left: calc(var(--u) * -2); bottom: calc(var(--u) * -2); border-right-width: 1px; border-top-width: 1px; }
+.gospel .br { right: calc(var(--u) * -2); bottom: calc(var(--u) * -2); border-left-width: 1px; border-top-width: 1px; }
+a.gospel:hover .tl, a.gospel:focus-visible .tl { transform: translate(-4px, -4px); }
+a.gospel:hover .tr, a.gospel:focus-visible .tr { transform: translate(4px, -4px); }
+a.gospel:hover .bl, a.gospel:focus-visible .bl { transform: translate(-4px, 4px); }
+a.gospel:hover .br, a.gospel:focus-visible .br { transform: translate(4px, 4px); }
+@media (prefers-reduced-motion: reduce) { .gospel .cm { transition: none; } }
+@media (min-width: 781px) and (max-width: 1499px) { .altar .gospel { grid-column: 8 / 12; } }   /* 칸이 좁으면 두 칸씩: 반의 경계는 그대로 10칸 선 */
+.altar .stage { position: relative; transform: scale(calc(1 + var(--breath) * 0.012)); transform-origin: 50% 40%; }
+.altar .seal canvas { display: block; width: 100%; height: min(round(calc(100cqw * 2188 / 1756), 15px), max(90px, round(down, calc((100svh - 270px) * 0.42), 15px))); }
+/* 인장 둘레의 공기: 화면 전체 폭, 인장 뒤. 전파가 지나간다 */
+.altar .air { position: absolute; left: calc(var(--pad) * -1); top: 0; width: calc(100% + var(--pad) * 2); height: 0; padding: 0; pointer-events: none; z-index: 0; display: block; }
+
+/* 찬송(v5.2): 행전과 같은 자리, 한 줄 — 1–3 찬송 · 4–14 지금 곡 · 15 크기 · 16 재생/멈춤 · 17 처음 · 18 다음 (16–18 = 예전 달력 자리) */
+.hymns { grid-column: 1 / 19; padding-right: 0; position: relative; z-index: 1; }
+.pl .hm-open { grid-column: 1 / 4; }
+.pl .t { grid-column: 4 / 15; }
+.pl .ct { grid-column: 15 / 19; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-right: 0; }
+.pl .ct > * { padding-right: var(--u); min-width: 0; white-space: nowrap; }
+.pl .ct > :last-child { padding-right: 0; }
+.hm-vo .hm-vd { padding-right: 4px; }
+.hm-vo .hm-vu { padding-left: 4px; }
+.hm-vn { display: inline-block; min-width: 2ch; text-align: center; }
+/* 펼쳐지는 목록: 찬송 줄에서 두 줄 아래. 셋리스트마다 — 1–3 번호 · 4–14 곡 | 16–18 로마 숫자 / 주제 / 불리는 날 */
+.hymnal { position: absolute; left: 0; top: calc(100% + var(--u) * 2); width: 100%; }
+body:not(.choir) .hymnal { display: none; }
+.hm-set { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); align-items: start; position: relative; }
+.hm-set + .hm-set { margin-top: calc(var(--u) * 2); }
+.hm-set > * { grid-row: var(--r); min-width: 0; }
+.hm-tr { grid-column: 1 / 15; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); width: 100%; }
+.hm-tr .n { grid-column: 1 / 4; padding-right: var(--u); }
+.hm-tr .tt { grid-column: 4 / 15; padding-right: var(--u); }
+.hm-st { grid-column: 16 / 19; position: absolute; top: 0; left: 0; }   /* 로마 숫자 / 주제 / 불리는 날: 한 덩어리, 흐름 밖 — 주제가 두 줄이 되어도 곡의 줄(15px)을 늘리지 않는다 */
+.hm-st > span { display: block; }
+body.choir .hm-tr { animation: hm-in .6s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--r) * 90ms); }   /* 세 곡이 하나씩 */
+body.choir .hm-st { animation: hm-in .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
+@keyframes hm-in { from { opacity: 0; } }
+/* 찬송이 펼쳐지면 세상이 흐려진다. 베일은 누르면 닫히는 자리일 뿐(투명) */
+.veil { position: fixed; inset: 0; z-index: 19; display: none; }
+body.choir .veil { display: block; }
+body.choir .hymns { z-index: 20; }
+body.choir :is(.altar .seal, .altar .air, .altar .gospel, .head, .foot) { filter: blur(6px); opacity: .3; }
+
+/* 조작 기호(radio.js 의 ICON): ▶ · ❚❚ · |◀ · ▶|. 9px, 글자색. 줄 높이(15)를 늘리지 않게 위에 붙이고 자리만 내린다(대문자 높이에 맞춤) */
+svg.ic { display: inline-block; width: 9px; height: 9px; vertical-align: top; position: relative; top: 3px; fill: currentColor; overflow: visible; }
+.ib { position: relative; }
+.ib::after { content: ""; position: absolute; inset: -4px -6px; }   /* 누르는 자리는 넉넉히 */
+.rd-head .ri { margin-right: 6px; }
+/* 머리의 라디오(행전 · 신화 — 플레이어가 없는 페이지): 10–14칸, ▶/❚❚ + 지금 곡. 누르면 재생 · 멈춤, 멈춰 있으면 흐리게 */
+.head .rd-head { grid-column: 10 / 15; grid-row: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .6s ease; }
+.rd-head.dim { opacity: .35; }
+.rd-head:hover, .rd-head:focus-visible { opacity: 1; }
+
+/* 행전: 날 · 이름 · 함께 · 날짜 */
+.row { align-items: baseline; width: 100%; }
+.row .c-day { grid-column: 1 / 4; }
+.row .c-t { grid-column: 4 / 10; }
+.row .c-w { grid-column: 10 / 16; }
+.row .c-ad { grid-column: 16 / 19; }
+button.row { display: grid; }
+
+/* 열린 판 (성가 · 행전 같은 꼴): 1–3 작업들 · 4–15 무대 · 16–18 트랙 또는 글 */
+.det { margin: var(--u) 0 calc(var(--u) * 2); align-items: start; }
+.det .ix { grid-column: 2 / 4; }   /* 2칸: 고른 것의 ⊛ 가 1칸 안에 걸린다 (1칸에 두면 화면 밖으로 나간다) */
+.det .st { grid-column: 4 / 16; container-type: inline-size; }
+.det .rt { grid-column: 16 / 19; padding-right: 0; }
+.det .rt p + p, .det .rt p + dl { margin-top: var(--u); }
+.frame { position: relative; height: round(calc(100cqw * 9 / 16), 15px); container-type: size; overflow: hidden; }
+.frame canvas, .frame video, .frame img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; object-fit: contain; }
+.frame:not(:has(.track)):has(video), .frame:not(:has(.track)):has(img) { cursor: pointer; }
+.frame .ph { position: absolute; inset: 0; margin: auto; width: min(100cqw, calc(100cqh * var(--rw) / var(--rh))); height: min(100cqh, calc(100cqw * var(--rh) / var(--rw))); }
+.ph { position: relative; width: 100%; background: var(--c); height: round(calc(100cqw * var(--rh) / var(--rw)), 15px); }
+/* 대지(행전): 크기는 모두 16:9 하나. 그림은 대지 높이로 가로로 늘어서고, 넘치면 휠 · 끌기 · 누르기로 좌우로. 스크롤 막대(선)는 없다
+   커서: 왼쪽 절반은 ← · 오른쪽 절반은 → (칼-화살, common.js swordCursors) */
+.frame > .track { position: absolute; inset: 0; display: flex; gap: var(--u); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; outline-offset: -3px; }
+.frame > .track::-webkit-scrollbar { display: none; }
+.frame .track > img, .frame .track > .ph { position: static; inset: auto; margin: 0; flex: none; height: 100%; width: auto; max-width: none; object-fit: fill; user-select: none; -webkit-user-drag: none; }
+.frame .track > .ph { aspect-ratio: var(--rw) / var(--rh); }
+.frame .track > .one { max-width: 100cqw; object-fit: cover; }   /* 16:9 쯤의 그림 하나는 대지에 꼭 맞게 */
+/* 칸 수로 폭 고정: 그림 속 자리가 칼럼 선에. 대지가 화면 높이에 눌려 낮아지면 그림 비율을 지킨다(2% 안) */
+.frame .track > .cols { width: calc(var(--cols) * min((100cqw + var(--u)) / 12, 100cqh * 0.1511)); }
+html.night .frame .track > img.ink { filter: invert(1); }   /* 검은 잉크 → 밤에는 흰 잉크 */
+.tracks .tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; align-items: baseline; }
+.tracks .n { grid-column: 1 / 2; padding-right: var(--u); }
+.tracks .tt { grid-column: 2 / 4; }
+.tracks .du { grid-column: 2 / 4; }
+.tracks .du:empty { display: none; }
+/* 행전 목록의 미리보기: 줄에 마우스 — 성가~신화 칸(7–9) 폭, 그 줄 아래 선부터, 높이는 그림대로 */
+.peek { position: absolute; left: calc(100% / 18 * 6); width: calc(100% / 18 * 3 - var(--u)); z-index: 3; pointer-events: none; background: var(--bg); }
+.peek img, .peek .ph { display: block; width: 100%; height: auto; }
+html.night .peek img.ink { filter: invert(1); }
+@media (hover: none), (max-width: 780px) { .peek { display: none; } }
+/* 행전 한 편 보기: 누르면 목록은 사라지고 그 작업만 한 화면 — 위에 그 줄, 아래로 대지 · 글, 꼬리까지 한 화면에 */
+body.view .foot { margin-top: calc(var(--u) * 2); }
+body.view .det { margin: var(--u) 0 0; }
+body.view .det .frame { height: min(round(calc(100cqw * 9 / 16), 15px), round(down, calc(100svh - 165px), 15px)); }
+.av.in { animation: av-in .5s ease-out both; }
+@keyframes av-in { from { opacity: 0; } }
+.det .bk { grid-column: 1 / 4; grid-row: 1; align-self: end; }
+.det .ix, .det .st, .det .rt { grid-row: 1; }
+/* 행전의 글 칸: 위에 글, 아래(대지의 아래 선)에 이전 · 다음 */
+.det .rt.ac { align-self: stretch; display: flex; flex-direction: column; }
+.pn { margin-top: auto; padding-top: calc(var(--u) * 2); text-align: right; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); container-type: inline-size; }
+.pn button { grid-row: 1; display: block; }
+.pn .pv { grid-column: 1 / 3; justify-self: start; text-align: left; }
+.pn .nx { grid-column: 2 / 4; justify-self: end; text-align: right; }
+.pn span { display: block; }
+/* 칼-화살: 높이 두 줄(30), 길이는 한 칸쯤. 가리키면 두 팔을 더 젖히고 칼날 쪽으로 조금 나아간다 */
+.sw { display: block; fill: currentColor; width: min(77px, 46cqw); height: calc(var(--u) * 2); overflow: visible; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.nx .sw { margin-left: auto; }
+.sw .ar, .sw .al { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.sw .ar { transform: rotate(-30deg); }
+.sw .al { transform: rotate(30deg); }
+.pn button:hover .ar, .pn button:focus-visible .ar { transform: rotate(-48deg); }
+.pn button:hover .al, .pn button:focus-visible .al { transform: rotate(48deg); }
+.pn .pv:hover .sw, .pn .pv:focus-visible .sw { transform: translateX(-6px); }
+.pn .nx:hover .sw, .pn .nx:focus-visible .sw { transform: translateX(6px); }
+svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .sw, .sw .ar, .sw .al { transition: none; } }
+.cr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cr dt { grid-column: 1 / 3; padding-right: var(--u); }
+.cr dd { grid-column: 3 / 4; }
+@media (min-width: 781px) and (max-width: 1100px) {   /* 칸이 좁으면 역할과 이름을 위아래로 */
+  .cr dt, .cr dd { grid-column: 1 / 4; }
+  .cr dt:not(:first-child) { margin-top: var(--u); }
+}
+
+/* 신화: 행전과 같은 자리 — 머리 바로 아래 세 줄: 번호(1–3) · 역할(4–9) · 세 문장(10–18), 그 아래 매듭(7–12, 세 아치 = 세 사람) */
+.myth .crew { grid-column: 1 / 10; padding-right: 0; }
+.myth .mb { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 100%; align-items: baseline; }
+.myth .mb .n { grid-column: 1 / 4; padding-right: var(--u); }
+.myth .mb .r { grid-column: 4 / 10; padding-right: var(--u); }
+.myth .say { grid-column: 10 / 19; padding-right: 0; }
+.myth .knot { grid-column: 7 / 13; padding-right: 0; container-type: inline-size; margin-top: calc(var(--u) * 2); }
+.myth .knot canvas { display: block; width: 100%; height: min(round(100cqw, 15px), round(down, calc(100svh - 270px), 15px)); }
+
+/* 역치 아래 */
+.sub { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 95; display: none; white-space: nowrap; background: var(--bg); color: var(--fg); pointer-events: none; }
+.sub.flash { display: block; }
+
+/* 작은 화면: 18칼럼 그대로 */
+@media (max-width: 780px) {
+  .altar .gospel { grid-row: 3; grid-column: 4 / 16; }   /* 좁은 화면: 복음은 두 탑 아래, 4–15칸 (반의 경계는 10칸 선) */
+  .pl .t { grid-column: 4 / 19; }
+  .pl .ct { grid-column: 4 / 16; grid-row: 2; }   /* 좁은 화면: 조작은 다음 줄, 세 칸씩 */
+  .hm-tr { grid-column: 1 / 13; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .hm-tr .tt { grid-column: 4 / 13; }
+  .hm-st { grid-column: 13 / 19; }
+  .head nav { grid-column: 7 / 16; }
+  .head .lang { grid-column: 16 / 19; }
+  .head .rd-head { grid-column: 7 / 19; grid-row: 2; margin-top: var(--u); }
+  .foot .f1, .foot .f3 { grid-column: 1 / 19; justify-self: start; }
+  .in6 { grid-template-columns: repeat(18, minmax(0, 1fr)); }
+  .row .c-day { grid-column: 1 / 4; }
+  .row .c-t { grid-column: 4 / 13; }
+  .row .c-ad { grid-column: 13 / 19; }
+  .row .c-w { display: none; }
+  .det .st, .det .rt { grid-column: 1 / 19; }
+  .det .ix, .det .st, .det .rt { grid-row: auto; }
+  .det .bk { grid-column: 1 / 19; grid-row: auto; margin-top: calc(var(--u) * 2); }
+  .det .ix { grid-column: 2 / 19; }
+  .det .ix { margin-bottom: var(--u); }
+  .det .rt { margin-top: var(--u); }
+  .tracks .tr, .cr, .myth .mb { grid-template-columns: repeat(18, minmax(0, 1fr)); }
+  .tracks .n { grid-column: 1 / 4; }
+  .tracks .tt, .tracks .du { grid-column: 4 / 19; }
+  .cr dt { grid-column: 1 / 10; }
+  .cr dd { grid-column: 10 / 19; }
+  .myth .say, .myth .knot, .myth .crew { grid-column: 1 / 19; }
+  .myth .say { margin-top: var(--u); }
+  .myth .mb { grid-template-columns: repeat(18, minmax(0, 1fr)); }
+  .myth .mb .r { grid-column: 4 / 19; }
+  .myth .knot { margin: calc(var(--u) * 2) 0; }
+  .myth .mb .n { grid-column: 1 / 4; }
+  .myth .mb .r { grid-column: 4 / 19; }
+}
+@media (prefers-reduced-motion: reduce) { .altar .stage { transform: none; } }
+
+/* 아날로그: 화면 전체에 필름 입자. 1초에 여덟 번 자리를 바꾼다. 낮에는 먹이 앉고(곱하기) 밤에는 빛이 앉는다(스크린) */
+body::after {
+  content: ""; position: fixed; inset: -120px; z-index: 90; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -1.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .16; animation: grain 1s steps(8) infinite;
+}
+html.night body::after { filter: invert(1); opacity: .13; }
+@keyframes grain {
+  0% { transform: translate(0, 0); } 12% { transform: translate(-37px, 21px); } 25% { transform: translate(52px, -44px); } 37% { transform: translate(-13px, 66px); }
+  50% { transform: translate(71px, 9px); } 62% { transform: translate(-58px, -27px); } 75% { transform: translate(18px, -71px); } 87% { transform: translate(-80px, 40px); }
+}
+@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+@media print { body::after { display: none; } }

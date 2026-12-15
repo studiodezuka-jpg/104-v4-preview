@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>104</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+/* =========================================================
+   104 — 좁은 문 (The Narrow Gate) · 실험판 첫 화면
+   "좁은 문으로 들어가라. 멸망으로 인도하는 문은 크고 그 길이 넓어 그리로 들어가는 자가 많고,
+    생명으로 인도하는 문은 좁고 길이 협착하여 찾는 자가 적음이라." (마 7:13–14)
+   - 사이트의 모든 것(머리 · 성가 · 복음 · 꼬리)은 가운데 축의 두 칸(9–10) 안에만 산다. 위에서 아래로 한 줄의 두루마리처럼.
+   - 그 밖의 넓은 길은 세상이다: 두 송신탑과 전파뿐. 전파는 문 안에 들어오지 못하고 문설주에 부딪혀 흩어진다.
+   - "두드리라 그리하면 열릴 것이요"(마 7:7): 문에 다가가면(가리키거나 누르면) 문이 여섯 칸(7–12)으로 열리고,
+     세상은 물러나며, 닫혀 있던 양 날개가 드러난다 — 왼쪽은 연도(連禱), 오른쪽은 행전.
+   - 문의 테두리는 선이 아니라 도련선(재단선) 네 귀퉁이. 18칼럼 · 12/15 · 15px 줄은 그대로.
+   v5.2 세 폭 제단화(triptych) — 문은 세 폭으로 열린다: 왼 날개 · 가운데 · 오른 날개.
+   - 첫 줄이 곧 찬송: 가운데에 「찬송 | 지금 곡」. 두드려 문이 열리면 양 날개에 조작이 드러난다 —
+     왼 날개 「− n + · 재생」, 오른 날개 「처음 · 다음」. 닫힌 문에서는 곡 이름을 누르면 재생 · 멈춤(⊛).
+   - 「찬송」을 누르면 문이 열린 채 머물고, 문 밖의 세상과 문 안의 다른 것(머리 · 복음 · 날개 · 꼬리)이 흐려진다.
+     셋리스트가 문 안에 펼쳐진다: 번호(가운데 왼 반) · 곡(10칸 선 = 가운데 축) | 로마 숫자 / 주제 / 불리는 날(오른 날개, 문설주에 붙여).
+   - 노래하는 동안 문설주(네 귀퉁이)가 소리의 크기만큼 벌어졌다 모인다 — 문이 노래를 듣는다.
+   - 잔칫날: 셋리스트가 불리는 날(21일마다, 일요일)에는 문이 하루 종일 열려 있다. 옛 제단화가 축일에만 열리던 것처럼.
+   - 이 페이지가 성가의 집이 된다: 머리의 104 · 성가는 여기로 온다.
+   ========================================================= */
+/* 문의 칸: 닫힘 c0–c1 (두 반의 경계는 늘 10칸 선) · 열림 o0–o1. 화면이 좁아지면 반이 두 칸 · 세 칸으로 */
+/* q0–q3 = 조작(크기 · 재생 · 처음 · 다음)의 칸, qs = 한 조작의 폭. ln = 목록의 번호 칸 수 · tn = 곡의 칸 수 · ls0–ls1 = 목록 오른쪽(로마 숫자 · 주제 · 날)의 칸, trn = 번호+곡의 칸 수 */
+body.gate { overflow: hidden; --c0: 9; --c1: 11; --o0: 7; --o1: 13; --q0: 7; --q1: 8; --q2: 11; --q3: 12; --qs: 1; --qr: 1; --ln0: 9; --ln: 1; --ls0: 12; --ls1: 13; --trn: 3; --tn: 2; }
+@media (max-width: 1499px) { body.gate { --c0: 8; --c1: 12; --o0: 6; --o1: 14; --q0: 6; --q1: 7; --q2: 12; --q3: 13; --ln0: 8; --ln: 2; --ls0: 13; --ls1: 14; --trn: 5; --tn: 3; } }
+@media (max-width: 1099px) { body.gate { --c0: 7; --c1: 13; --o0: 4; --o1: 16; --q0: 4; --q1: 5; --q2: 14; --q3: 15; --ln0: 7; --ln: 3; --ls0: 14; --ls1: 16; --trn: 7; --tn: 4; } }
+body.gate .head, body.gate .foot, body.gate main { position: relative; z-index: 2; }
+/* 머리: 문 안의 위 — 104 | 언어 / 성가 · 행전 · 신화 (세로로) */
+body.gate .head { margin-bottom: var(--u); padding-top: calc(var(--u) * 3); }   /* 문 위 귀퉁이 표시(30px)가 화면 안에 */
+body.gate .head .brand { grid-column: var(--c0) / 10; grid-row: 1; }
+body.gate .head .lang { grid-column: 10 / var(--c1); grid-row: 1; justify-self: end; padding-right: 0; }
+body.gate .head nav { grid-column: var(--c0) / 10; grid-row: 2; grid-template-columns: minmax(0, 1fr); margin-top: var(--u); }
+body.gate .head .nv { padding-right: 0; }
+/* 꼬리: 문 안의 아래 — © | 채널들(줄바꿈) */
+body.gate .foot { margin-top: 0; padding: var(--u) 0; align-items: start; }   /* 아래 귀퉁이 표시가 화면 안에 */
+body.gate .foot .f1 { grid-column: var(--c0) / 10; }
+body.gate .foot .f3 { grid-column: 10 / var(--c1); justify-self: start; padding-right: 0; }
+
+/* 문 안: 두 반 (9칸 선 | 10칸 선 = 가운데 축) */
+.gm > * { min-width: 0; }
+.gm .hy { grid-column: var(--c0) / var(--c1); grid-row: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 0; }
+.gm .hy > * { padding-right: 0; min-width: 0; }
+.gm .gs { grid-column: var(--c0) / var(--c1); grid-row: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 0; align-content: start; }
+.gm .gs > * { padding-right: 0; min-width: 0; }
+.gs .im { grid-column: 1 / 3; height: var(--gh, 0px); position: relative; margin-bottom: var(--u); }
+.gs .im:empty { display: none; }
+.gs .im img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.gs .t1 { grid-column: 1; white-space: nowrap; }
+.gs .t2 { grid-column: 2; justify-self: end; text-align: right; }
+.gs .t3 { grid-column: 1; margin-top: var(--u); }
+.gs .t4 { grid-column: 2; margin-top: var(--u); }
+.gs .t5 { grid-column: 1 / 3; justify-self: end; text-align: right; margin-top: var(--u); }
+.gs .t5:empty { display: none; }
+/* 날개: 닫혀 있을 때는 없다. 문이 열리면 드러난다 */
+/* 날개 · 탑은 흐름 밖(absolute): 줄의 높이를 바꾸지 않는다. 자리는 그 칸의 영역 */
+.gm .wl { grid-column: var(--o0) / var(--c0); grid-row: 1; }
+.gm .wr { grid-column: var(--c1) / var(--o1); grid-row: 1; }
+.gm .wl, .gm .wr { position: absolute; top: calc(var(--u) * 3); left: 0; width: 100%; }   /* 첫 줄(찬송과 조작) 아래 두 줄을 비우고 */
+.gm .wl, .gm .wr { opacity: 0; visibility: hidden; transition: opacity .5s ease .15s, visibility 0s linear .65s; }
+body.open .gm .wl, body.open .gm .wr { opacity: 1; visibility: visible; transition: opacity .7s ease .25s, visibility 0s; }
+.gm .wl p + p, .gm .wr li + li { margin-top: var(--u); }
+.gm .wr a { display: block; }
+.gm .wr .dt { display: block; opacity: .5; }
+/* 찬송의 조작: 양 날개의 첫 줄. 문이 열릴 때 드러난다 */
+.gm .hm-c { grid-row: var(--qr); white-space: nowrap; }
+.gm .hm-vo { grid-column: var(--q0) / span var(--qs); }
+.gm .hm-pp { grid-column: var(--q1) / span var(--qs); }
+.gm .hm-rs { grid-column: var(--q2) / span var(--qs); }
+.gm .hm-nx { grid-column: var(--q3) / span var(--qs); }
+.gm .hm-rs, .gm .hm-nx { justify-self: end; text-align: right; padding-right: 0; }   /* 세 폭의 거울: 왼 날개는 왼 문설주에서 시작하고, 오른 날개는 오른 문설주에서 끝난다 */
+.gm .hm-c { opacity: 0; visibility: hidden; transition: opacity .5s ease .1s, visibility 0s linear .6s; }
+body.open .gm .hm-c { opacity: 1; visibility: visible; transition: opacity .6s ease .2s, visibility 0s; }
+.gm .hy .hm-now { text-align: left; }
+/* 펼쳐진 찬송: 문 안, 첫 줄에서 두 줄 아래. 번호 · 곡(10칸 선) | 로마 숫자 / 주제 / 불리는 날(문설주에 붙여) */
+.gm .hymnal { grid-column: 1 / 19; grid-row: 2; top: calc(var(--u) * 2); padding-right: 0; z-index: 3; }
+.gm .hm-tr { grid-column: var(--ln0) / var(--ls0); grid-template-columns: repeat(var(--trn), minmax(0, 1fr)); }
+.gm .hm-tr .n { grid-column: 1 / span var(--ln); }
+.gm .hm-tr .tt { grid-column: span var(--tn) / -1; padding-right: var(--u); }
+.gm .hm-st { grid-column: var(--ls0) / var(--ls1); left: auto; right: 0; justify-self: end; text-align: right; }
+body.choir .gm .wl, body.choir .gm .wr { display: none; }
+.head, .foot, .gm .gs { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), filter .9s cubic-bezier(.2, .7, .2, 1); }
+body.choir :is(.head, .foot, .gm .gs) { filter: blur(5px); opacity: .3; }
+body.choir :is(.gm .seal, .gair) { filter: blur(6px); }
+/* 문설주가 노래를 듣는다: --sp = 소리의 크기만큼 귀퉁이가 바깥으로 */
+.gatebox .tl { transform: translate(calc(var(--sp, 0px) * -1), calc(var(--sp, 0px) * -1)); }
+.gatebox .tr { transform: translate(var(--sp, 0px), calc(var(--sp, 0px) * -1)); }
+.gatebox .bl { transform: translate(calc(var(--sp, 0px) * -1), var(--sp, 0px)); }
+.gatebox .br { transform: translate(var(--sp, 0px), var(--sp, 0px)); }
+/* 세상: 두 탑 */
+.gm .seal { grid-row: 1; padding-right: 0; position: absolute; top: 0; left: 0; width: 100%; container-type: inline-size; align-self: start; transition: opacity .9s cubic-bezier(.2, .7, .2, 1), filter .9s cubic-bezier(.2, .7, .2, 1); }
+.gm .sl { grid-column: 2 / 6; }
+.gm .sr { grid-column: 14 / 18; }
+.gm .seal canvas { display: block; width: 100%; height: min(round(calc(100cqw * 2188 / 1756), 15px), max(90px, round(down, calc((100svh - 270px) * 0.36), 15px))); }
+.gm .stage { position: relative; transform: scale(calc(1 + var(--breath) * 0.012)); transform-origin: 50% 40%; }
+.gair { position: fixed; left: 0; top: 0; width: 100vw; height: round(down, 100vh, 15px); z-index: 0; pointer-events: none; display: block; transition: opacity .9s cubic-bezier(.2, .7, .2, 1), filter .9s cubic-bezier(.2, .7, .2, 1); }
+body.open .gm .seal, body.open .gair { opacity: .22; }
+/* 문: 도련선 네 귀퉁이. 자리와 폭은 JS 가 칼럼 선에 맞춰 준다 (닫힘 9–10 · 열림 7–12) */
+.gatebox { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; pointer-events: none; color: var(--fg);
+  transition: left .7s cubic-bezier(.2, .7, .2, 1), width .7s cubic-bezier(.2, .7, .2, 1); }
+.gatebox .cm { position: absolute; width: calc(var(--u) * 2); height: calc(var(--u) * 2); border: 0 solid currentColor; }
+.gatebox .tl { left: calc(var(--u) * -2); top: calc(var(--u) * -2); border-right-width: 1px; border-bottom-width: 1px; }
+.gatebox .tr { right: calc(var(--u) * -2); top: calc(var(--u) * -2); border-left-width: 1px; border-bottom-width: 1px; }
+.gatebox .bl { left: calc(var(--u) * -2); bottom: calc(var(--u) * -2); border-right-width: 1px; border-top-width: 1px; }
+.gatebox .br { right: calc(var(--u) * -2); bottom: calc(var(--u) * -2); border-left-width: 1px; border-top-width: 1px; }
+@media (prefers-reduced-motion: reduce) { .gatebox, .gm .seal, .gair, .gm .wl, .gm .wr, .gm .hm-c, .head, .foot, .gm .gs { transition: none !important; } }
+/* 좁은 화면: 문은 4–15칸으로 늘 열려 있고, 세상(탑 · 전파)은 쉰다. 날개는 문 안 아래로 */
+@media (max-width: 780px) {
+  body.gate { overflow: auto; --c0: 4; --c1: 16; --o0: 4; --o1: 16; --q0: 4; --q1: 7; --q2: 10; --q3: 13; --qs: 3; --qr: 2; --ln0: 4; --ln: 2; --ls0: 12; --ls1: 16; --trn: 8; --tn: 6; }
+  body.gate .foot { margin-top: calc(var(--u) * 3); }
+  .gm .hm-c { opacity: 1; visibility: visible; margin-top: var(--u); }
+  .gm .hm-rs, .gm .hm-nx { justify-self: start; text-align: left; padding-right: var(--u); }   /* 좁은 화면: 조작은 늘 보이고, 다음 줄에 세 칸씩 */
+  .gm .gs { grid-row: 4; margin-top: calc(var(--u) * 2); }
+  .gm .hymnal { grid-row: 3; position: static; margin-top: calc(var(--u) * 2); }   /* 펼친 목록은 흐름 안에서 복음을 밀어낸다 */
+  .gm .wl, .gm .wr { grid-column: 4 / 16; opacity: 1; visibility: visible; margin-top: calc(var(--u) * 3); }
+  .gm .wl { grid-row: 5; } .gm .wr { grid-row: 6; } .gm .wl, .gm .wr { position: static; max-height: none !important; }
+  .gm .seal, .gair { display: none; }
+}
+</style>
+</head>
+<body class="gate">
+<main class="gm g" id="main"></main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/seal-data.js"></script>
+<script src="assets/js/seal.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/tone.js"></script>
+<script src="assets/js/radio.js"></script>
+<script src="assets/js/hymnal.js"></script>
+<script src="assets/js/wave.js"></script>
+<script src="assets/js/tower.js"></script>
+<script>
+let kindNow = null, air = null, grainAt = 0, grainSeed = 1, CHOIR = /^#(hymnal|hymn-\d+)/.test(location.hash), FEAST = false;
+const MOBILE = () => matchMedia("(max-width: 780px)").matches;
+const colX = k => { const pad = parseFloat(getComputedStyle(document.body).paddingLeft), W = document.documentElement.clientWidth - 2 * pad; return pad + (k - 1) * W / 18; };   // k 칸 선의 x
+const drawSeal = () => { for (const b of document.querySelectorAll(".gm canvas.base")) Seal.render(b, kindNow, { text: litany(), seed: grainSeed }); };
+
+/* 남은 날 (성가 첫 화면과 같은 셈) */
+const dday = g => {
+  if (!g.at) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(g.at); if (!m) return "";
+  const day = t => Math.floor((t + SEOUL) / DAY), at = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) - SEOUL, n = now();
+  const k = day(at) - day(n);
+  return k > 0 ? "D−" + k : k === 0 && n < at + DAY ? "D-DAY" : KO() ? "발매" : "Out now";
+};
+
+function body(c) {
+  /* 찬송: 가운데에 「찬송 | 지금 곡」, 양 날개에 조작(문이 열릴 때), 누르면 문 안에 셋리스트 */
+  const hy = `<div class="hy">${Hymnal.openBtn()}${Hymnal.nowBtn()}</div>${Hymnal.controls()}`;
+  const hl = `<div class="hymnal" id="hymnal" role="region" aria-label="${Hymnal.word("hymnal")}">${Hymnal.list()}</div>`;
+  /* 복음 */
+  const g = typeof GOSPEL !== "undefined" && GOSPEL, t = k => esc(L(g, k) || ""), when = g ? ((KO() && g.whenKo) || g.when || []) : [];
+  const tag = g && g.href ? "a" : "div";
+  const gs = g ? `<${tag} class="gs"${g.href ? ` href="${esc(g.href)}"` : ""}>
+      <span class="im">${g.img ? `<img src="${esc(g.img)}" alt="">` : ""}</span>
+      <span class="t1">${t("title")}</span><span class="t2">${t("ref")}</span>
+      <span class="t3">${[t("label"), ...when.map(esc)].filter(Boolean).join("<br>")}</span><span class="t4">${t("by")}${g.by && g.work ? "<br>" : ""}${t("work")}</span>
+      <span class="t5">${dday(g)}</span>
+    </${tag}>` : "";
+  /* 날개: 왼쪽은 오늘의 연도 넉 줄, 오른쪽은 행전 여섯 */
+  const lines = LITANY[KO() ? "ko" : "en"], d0 = c.n % lines.length;
+  const wl = `<div class="wl" aria-label="${KO() ? "연도" : "Litany"}">${[0, 1, 2, 3].map(i => `<p>${esc(lines[(d0 + i) % lines.length])}</p>`).join("")}</div>`;
+  const wr = `<ol class="wr" aria-label="${T("acts")}">${ACTS.slice(0, 6).map(a => `<li><a href="acts.html#${esc(a.id)}">${esc(L(a, "title"))}<span class="dt">${esc(a.date)}</span></a></li>`).join("")}</ol>`;
+  return `${hy}${gs}${wl}${wr}
+    <figure class="seal sl" role="img" aria-label="104"><div class="stage"><canvas class="base"></canvas></div></figure>
+    <figure class="seal sr" aria-hidden="true"><div class="stage"><canvas class="base"></canvas></div></figure>
+    ${hl}`;
+}
+
+/* 자리: 땅 = 꼬리 위 한 줄. 복음은 땅 위 두 줄에서 끝난다. 탑은 땅까지 — 키는 인장의 2.2배까지, 넘치면 인장을 내린다 */
+let GROUND = 0;
+function place() {
+  const m = $("#main"), foot = $("#foot"), gs = $(".gm .gs"), figs = [...document.querySelectorAll(".gm .seal")]; if (!m || !foot) return;
+  if (gs) { gs.style.marginTop = "0px"; gs.style.setProperty("--gh", "0px"); }
+  for (const f of figs) f.style.marginTop = "0px";
+  const mt = m.getBoundingClientRect().top, ft = foot.getBoundingClientRect().top;
+  GROUND = Math.round((ft - 15) / 15) * 15;
+  if (gs && !MOBILE()) {
+    const g0 = gs.getBoundingClientRect().top, th = gs.offsetHeight, w = gs.clientWidth;
+    const gh = GOSPEL && GOSPEL.img ? Math.max(45, Math.min(Math.round(w * 135 / 165 / 15) * 15, Math.floor((GROUND - 30 - g0 - th - 120) / 15) * 15)) : 0;
+    gs.style.setProperty("--gh", gh + "px");
+    gs.style.marginTop = Math.max(30, Math.floor((GROUND - 30 - g0 - th - gh - (gh ? 15 : 0)) / 15) * 15) + "px";
+  } else if (gs) { gs.style.marginTop = ""; gs.style.setProperty("--gh", GOSPEL && GOSPEL.img ? "270px" : "0px"); }
+  const b = figs[0] && figs[0].querySelector("canvas.base");
+  if (b && !MOBILE()) {
+    const h = b.offsetHeight, room = GROUND + 30 - mt - h;           // 인장 위 끝을 main 위에 둘 때 탑이 가질 수 있는 키
+    const tall = Math.min(room - 30, Math.round(h * 2.2 / 15) * 15), top = Math.max(30, Math.floor((room - tall) / 15) * 15);
+    for (const f of figs) f.style.marginTop = top + "px";
+  }
+  /* 날개는 복음 위 두 줄에서 끊는다(항목 단위로) */
+  if (gs && !MOBILE()) for (const w of document.querySelectorAll(".gm .wl, .gm .wr")) {
+    w.style.maxHeight = "none"; for (const it of w.children) it.hidden = false;
+    const lim = gs.getBoundingClientRect().top - w.getBoundingClientRect().top - 30;
+    for (const it of w.children) if (it.getBoundingClientRect().bottom - w.getBoundingClientRect().top > lim) it.hidden = true;
+  }
+  gate();
+}
+
+/* 문: 닫힘 9–10 · 열림 7–12 (좁은 화면 4–15). 위는 머리 위 끝, 아래는 꼬리 아래 끝 */
+let OPEN = false;
+function gateRect(open) {
+  const head = $("#head"), foot = $("#foot"); if (!head || !foot) return null;
+  const v = k => parseInt(getComputedStyle(document.body).getPropertyValue(k)), [a, z] = open && !MOBILE() ? [v("--o0"), v("--o1")] : [v("--c0"), v("--c1")];
+  const top = head.getBoundingClientRect().top + parseFloat(getComputedStyle(head).paddingTop), fr = foot.getBoundingClientRect(), bot = fr.bottom - parseFloat(getComputedStyle(foot).paddingBottom);
+  return { x0: colX(a), x1: colX(z), y0: top, y1: bot };
+}
+function gate() {
+  let gb = $("#gatebox");
+  if (!gb) { document.body.insertAdjacentHTML("beforeend", `<div class="gatebox" id="gatebox" aria-hidden="true"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i></div>`); gb = $("#gatebox"); }
+  const r = gateRect(OPEN); if (!r) return;
+  Object.assign(gb.style, { left: r.x0 + scrollX + "px", top: r.y0 + scrollY + "px", width: r.x1 - r.x0 + "px", height: r.y1 - r.y0 + "px" });
+  follow();
+}
+/* 문이 움직이는 동안 전파의 벽도 따라 움직인다 */
+let followUntil = 0;
+function follow() {
+  followUntil = performance.now() + (REDUCED ? 0 : 800);
+  const step = () => { if (air) air.relayout(); if (performance.now() < followUntil) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function setOpen(v) {
+  if (MOBILE() || v === OPEN) return;
+  if (!v && (CHOIR || FEAST)) return;                    // 찬송이 펼쳐져 있거나 잔칫날이면 닫히지 않는다
+  OPEN = v; document.body.classList.toggle("open", v); gate();
+}
+/* 찬송: 펼치면 문이 열린 채 머물고 그 밖의 모든 것이 흐려진다 */
+function setChoir(v) {
+  CHOIR = v; document.body.classList.toggle("choir", v);
+  for (const b of document.querySelectorAll(".hm-open")) b.setAttribute("aria-expanded", v);
+  if (v) setOpen(true);
+}
+document.addEventListener("click", e => { if (e.target.closest(".hm-open")) { setChoir(!CHOIR); if (!CHOIR && !FEAST && !e.target.matches(":hover")) setOpen(false); } });
+addEventListener("keydown", e => {
+  if (CHOIR && e.key === "Escape") { e.preventDefault(); setChoir(false); const b = $(".hm-open"); if (b) b.focus({ preventScroll: true }); }
+});
+/* 두드리라: 문 가까이 오면 열리고, 열린 문에서 멀어지면 닫힌다. 누르면(터치) 두드림 */
+addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  const r = gateRect(OPEN); if (!r) return;
+  const m = OPEN ? 30 : 0, inside = e.clientX >= r.x0 - m && e.clientX <= r.x1 + m && e.clientY >= r.y0 - 30 && e.clientY <= r.y1 + 30;
+  setOpen(inside);
+});
+document.addEventListener("pointerleave", () => setOpen(false));
+addEventListener("pointerdown", e => {
+  const r = gateRect(OPEN); if (!r) return;
+  const inside = e.clientX >= r.x0 && e.clientX <= r.x1 && e.clientY >= r.y0 && e.clientY <= r.y1;
+  if (!inside && CHOIR && !MOBILE()) { setChoir(false); if (e.pointerType === "mouse") return; }   // 문 밖을 누르면 찬송이 접힌다
+  if (e.pointerType === "mouse") return;
+  if (!inside && OPEN) setOpen(false); else if (inside && !OPEN && !e.target.closest("a, button")) setOpen(true);
+});
+document.addEventListener("focusin", e => { if (e.target.closest(".wl, .wr, .gs, .hy, .hm-c, .hymnal")) setOpen(true); });
+
+/* 문설주가 노래를 듣는다: 노래하는 동안 네 귀퉁이가 소리의 크기만큼(최대 9px) 벌어졌다 모인다 */
+let spNow = 0;
+VIEW.onTick = () => {
+  const gb = $("#gatebox"); if (!gb || REDUCED) return;
+  const target = Tone.playing ? Tone.level() * 9 : 0;
+  spNow += (target - spNow) * 0.2;
+  gb.style.setProperty("--sp", (spNow < 0.05 ? 0 : spNow).toFixed(2) + "px");
+};
+
+/* 세상: 두 인장의 매듭 = 두 원천. 문은 벽 */
+const M = Seal.MAND;
+const inMandorla = (ux, uy) => { const vy = uy - M.MCY; return Math.max(Math.hypot(ux + M.MD / 2, vy), Math.hypot(ux - M.MD / 2, vy)) < M.MR; };
+function mountAir() {
+  let a = $("#gair");
+  if (!a) { document.body.insertAdjacentHTML("afterbegin", `<canvas class="gair air" id="gair" aria-hidden="true"></canvas>`); a = $("#gair"); }
+  if (air) return;
+  air = Wave.stage(a, {
+    layout(W, H) {
+      const bs = [...document.querySelectorAll(".gm canvas.base")]; if (!bs.length || !bs[0].offsetHeight) return null;
+      const g = Seal.geo(bs[0].clientWidth, bs[0].clientHeight, 1), s = g.k;
+      const src = bs.map(b => { const f = b.closest(".seal").getBoundingClientRect(); return { x: f.left + g.ox, y: f.top + g.oy }; });
+      const box = $("#gatebox"), r = box && box.getBoundingClientRect();
+      const wall = r && r.width ? { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, reach: 120 } : null;
+      return { x: src[0].x, y: src[0].y, s, src, wall, ground: GROUND, horizon: true, reach: Math.hypot(W, H) * 0.9 / s, speed: 64 / s, bw: 20 / s };
+    },
+    paint: Tower.paint, tear: true, lens: Seal.MAND, edge: 30,
+    reach: 1800, speed: 300, bw: 62, idle: { P: 3 }, play: { P: 0.6 }, mask: inMandorla, fps: 30,
+    screen: () => Wave.SCREEN[kindNow] || "dot",
+  });
+}
+
+page(c => {
+  kindNow = c.hr.seal;
+  /* 이 페이지가 성가의 집: 머리의 104 · 성가는 여기로 */
+  const br = $("#head .brand"), nv = $("#head .nv");
+  if (br) br.href = "revelation.html";
+  if (nv) { nv.href = "revelation.html"; nv.classList.add("on"); nv.setAttribute("aria-current", "page"); }
+  $("#main").innerHTML = body(c);
+  /* 잔칫날: 셋리스트가 불리는 날에는 문이 하루 종일 열려 있다 */
+  FEAST = c.n >= CYC && c.n % CYC === 0;
+  setChoir(CHOIR);
+  place();
+  if (FEAST) setOpen(true);
+  if (!MOBILE()) { mountAir(); air && air.relayout(); }
+  requestAnimationFrame(drawSeal);
+});
+const animate = () => {
+  if (kindNow === "grain" && !REDUCED && performance.now() - grainAt > 83) {
+    grainAt = performance.now(); grainSeed = (grainSeed * 1103515245 + 12345) >>> 0;
+    for (const b of document.querySelectorAll(".gm canvas.base")) Seal.render(b, "grain", { seed: grainSeed || 1 });
+  }
+  requestAnimationFrame(animate);
+};
+requestAnimationFrame(animate);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place());
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { place(); drawSeal(); if (air) air.relayout(); }, 150); });
+</script>
+</body>
+</html>

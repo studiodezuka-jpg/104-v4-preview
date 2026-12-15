@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acts — 104</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="main"></main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/seal-data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/tone.js"></script>
+<script src="assets/js/radio.js"></script>
+<script>
+/* 행전(외주): 104가 남과 함께 한 일. 분야 없이 날로만 — 104의 날(첫째 날 이전은 음수) · 이름 · 함께 · 날짜.
+   한 줄을 누르면 목록은 사라지고 그 작업만 한 화면을 채운다(주소 #id, 뒤로 가기 = 목록).
+   위: 그 줄 · 1–3 목록 · 4–15 대지(16:9) · 16–18 글 · 크레디트 · 이전/다음(칼-화살)
+   대지: 그림이 가로로 늘어선다. 커서는 왼쪽 절반 ← · 오른쪽 절반 → — 누르면 여섯 칸씩, 끝에서는 처음으로(대지 안에서 돈다). 휠 · 끌기 · ← → 키도
+   목록: 줄에 마우스를 올리면 성가~신화 칸(7–9) 아래로 미리보기 — 폭은 세 칸, 높이는 그림대로 (preview → 첫 그림 → 색면) */
+const LIST = ACTS.map(a => ({ ...a, n: actDay(a) })).sort((a, b) => b.n - a.n);
+const idx = id => LIST.findIndex(a => a.id === id);
+const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)).split(",")[0]; return idx(id) >= 0 ? id : null; };
+let cur = fromHash(), pushed = false;
+
+/* 대지 속 그림 하나: 경로 · { src, cols, ink } · 없으면 색면 */
+function item(a, im, i, n) {
+  const title = L(a, "title");
+  if (!im) { const [w, h] = a.ratio.split(":"); return ph(a.color, a.ratio, title).replace('class="ph"', `class="ph${w / h <= 1.8 ? " one" : ""}"`); }
+  const o = typeof im === "string" ? { src: im } : im, cl = [o.cols ? "cols" : "", o.ink ? "ink" : ""].filter(Boolean).join(" ");
+  return `<img src="${esc(o.src)}" alt="${esc(title)}${n > 1 ? " " + (i + 1) : ""}" draggable="false"${cl ? ` class="${cl}"` : ""}${o.cols ? ` style="--cols:${o.cols}"` : ""}>`;
+}
+const rowHTML = (a, on) => `<button type="button" class="row g act" data-id="${a.id}" aria-expanded="${on}"${on ? ` aria-controls="d-${a.id}"` : ""}>
+    <span class="c-day">${dayLabel(a.n)}</span><span class="c-t">${esc(L(a, "title"))}</span><span class="c-w">${esc(L(a, "with"))}</span><span class="c-ad">${a.date}</span>
+  </button>`;
+function viewHTML(a) {
+  const k = idx(a.id), pv = LIST[k - 1], nx = LIST[k + 1], title = L(a, "title"), ims = a.images && a.images.length ? a.images : [null];
+  const go = (b, cls, dir, key) => !b ? "" : `<button type="button" class="${cls}" data-go="${b.id}" aria-label="${T(key)}: ${esc(L(b, "title"))}">${sword(dir)}<span>${T(key)}</span></button>`;
+  return `<div class="av">${rowHTML(a, true)}
+    <div class="det g" id="d-${a.id}">
+      <div class="st"><div class="frame"><div class="track nav" tabindex="0" role="group" aria-label="${esc(title)}">${ims.map((im, i) => item(a, im, i, ims.length)).join("")}</div></div></div>
+      <div class="rt ac">
+        <div class="tx"><p>${esc(L(a, "summary"))}</p>
+          <dl class="cr">${a.credits.map(([r, n]) => `<dt>${esc(tr(r))}</dt><dd>${esc(tr(n))}</dd>`).join("")}</dl></div>
+        <nav class="pn" aria-label="${T("acts")}">${go(pv, "pv", -1, "prev")}${go(nx, "nx", 1, "next")}</nav>
+      </div>
+      <div class="bk"><button type="button" class="back">${T("index")}</button></div>
+    </div></div>`;
+}
+
+page(c => {
+  swordDefs(); swordCursors(c.night);
+  const a = cur && LIST[idx(cur)];
+  document.body.classList.toggle("view", !!a);
+  $("#main").innerHTML = a ? viewHTML(a) : LIST.map(x => rowHTML(x, false)).join("");
+  tracks();
+});
+
+/* 열기 · 닫기 */
+function openAct(id, how) {
+  cur = id; hidePeek();
+  if (how === "push") { history.pushState(null, "", "#" + id); pushed = true; } else history.replaceState(null, "", "#" + id);
+  VIEW.draw(); scrollTo(0, 0);
+  const v = $("#main .av"); if (v && !REDUCED) v.classList.add("in");
+}
+function showList() {
+  const was = cur; cur = null; hidePeek(); VIEW.draw();
+  const b = was && document.querySelector(`button.act[data-id="${was}"]`);
+  if (b) { const r = b.getBoundingClientRect(); scrollTo(0, Math.max(0, scrollY + r.top + r.height / 2 - innerHeight / 2)); b.focus({ preventScroll: true }); }   // 보던 작업의 줄을 화면 가운데에
+}
+function closeAct() {
+  if (pushed) { history.back(); return; }                    // popstate 가 목록을 그린다
+  history.replaceState(null, "", location.pathname + location.search); showList();
+}
+addEventListener("popstate", () => { const id = fromHash(); if (id) { pushed = true; cur = id; VIEW.draw(); scrollTo(0, 0); } else { pushed = false; showList(); } });
+
+/* 넘기기: 여섯 칸씩(칼럼 선에 맞춰). 끝에 닿으면 처음으로, 처음에서 뒤로 가면 끝으로 — 대지 안에서 돈다 */
+function step(dir) {
+  const t = $("#main .track"); if (!t) return;
+  const max = t.scrollWidth - t.clientWidth, s = t._to ?? t.scrollLeft, col = (t.clientWidth + 15) / 12;
+  if (max < 2) return;
+  if (dir > 0 && s >= max - 1) return slideTo(t, 0);
+  if (dir < 0 && s <= 1) return slideTo(t, max);
+  slideTo(t, Math.max(0, Math.min(max, Math.round((s + dir * 6 * col) / col) * col)));
+}
+
+/* 미리보기: 목록에서 줄 위에 마우스 — 성가~신화 칸(7–9), 그 줄 아래 선부터 */
+function peekHTML(a) {
+  const im = a.preview || (a.images && a.images[0]);
+  if (!im) { const [w, h] = a.ratio.split(":"); return `<div class="ph" style="--c:${a.color};aspect-ratio:${w}/${h}"></div>`; }
+  const o = typeof im === "string" ? { src: im } : im;
+  return `<img src="${esc(o.src)}" alt=""${o.ink ? ' class="ink"' : ""}>`;
+}
+function hidePeek() { const p = document.getElementById("peek"); if (p) p.remove(); }
+document.addEventListener("pointerover", e => {
+  if (cur || e.pointerType !== "mouse") return;
+  const b = e.target.closest && e.target.closest("button.act");
+  if (!b) { hidePeek(); return; }
+  let p = document.getElementById("peek");
+  if (p && p.dataset.id === b.dataset.id) return;
+  if (!p) { p = document.createElement("div"); p.id = "peek"; p.className = "peek"; p.setAttribute("aria-hidden", "true"); $("#main").appendChild(p); }
+  p.dataset.id = b.dataset.id; p.innerHTML = peekHTML(LIST[idx(b.dataset.id)]);
+  p.style.top = b.offsetTop + b.offsetHeight + "px";
+});
+document.addEventListener("pointerleave", hidePeek);
+
+document.addEventListener("click", e => {
+  const g = e.target.closest("button[data-go]");
+  if (g) { const cls = g.className; openAct(g.dataset.go, "replace"); const nb = $(`#main .pn .${cls}`) || $("#main button.act"); if (nb) nb.focus({ preventScroll: true }); return; }
+  if (e.target.closest("button.back")) { closeAct(); return; }
+  const t = e.target.closest(".track.nav");
+  if (t) { if (!t._dragged) { const r = t.getBoundingClientRect(); step(e.clientX < r.left + r.width / 2 ? -1 : 1); } t._dragged = false; return; }
+  const b = e.target.closest("button.act"); if (!b) return;
+  if (cur) closeAct(); else openAct(b.dataset.id, "push");
+});
+addEventListener("keydown", e => {
+  if (!cur || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.key === "Escape") { e.preventDefault(); closeAct(); }
+  else if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seals — 104</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* 검토용 견본 (메뉴에 없음): 여덟 성호를 한 번에 — 사이트에서는 접속마다 이 중 하나가 같은 확률로. 한 줄에 셋(여섯 칸씩) */
+  .specimen { padding: var(--u) 0; row-gap: calc(var(--u) * 2); }
+  .specimen figure { grid-column: span 6; padding-right: 0; container-type: inline-size; }
+  .specimen .box { background: #fff; color: #000; }
+  .specimen .box.n { background: #000; color: #fff; }
+  .specimen canvas { display: block; width: 100%; height: round(calc(100cqw * 2188 / 1756), 15px); }
+  .specimen figcaption { padding-right: var(--u); }
+</style>
+</head>
+<body>
+<main class="specimen g" id="g"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/seal-data.js"></script>
+<script src="assets/js/seal.js"></script>
+<script>
+  const text = litany();
+  const g = document.getElementById("g");
+  g.innerHTML = HOURS.map(h => { const K = Seal.KINDS[h.seal];
+    return `<figure><div class="box${h.night ? " n" : ""}"><canvas data-k="${h.seal}"></canvas></div>
+      <figcaption>?seal=${h.seal}<br>${K.en} / ${K.ko}</figcaption></figure>`; }).join("");
+  requestAnimationFrame(() => { for (const c of document.querySelectorAll("canvas")) Seal.render(c, c.dataset.k, { text, seed: 7, point: !!c.dataset.point }); });
+</script>
+</body>
+</html>
